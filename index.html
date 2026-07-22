@@ -122,6 +122,79 @@
   .stat .num em { color: var(--accent); font-style: normal; }
   .stat .lbl { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
 
+  /* hero two-column layout */
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;
+    max-width: 1400px; width: 100%; margin: 0 auto;
+  }
+  @media (min-width: 980px) {
+    .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; }
+  }
+
+  /* hero poster stack (right side) */
+  .hero-stack {
+    position: relative; display: none;
+    height: clamp(420px, 58vh, 620px);
+    perspective: 1200px;
+  }
+  @media (min-width: 980px) { .hero-stack { display: block; } }
+  .stack-card {
+    position: absolute; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    opacity: 0; animation: stackIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease, z-index 0s;
+    will-change: transform;
+  }
+  .stack-card img { width: 100%; height: 100%; object-fit: cover; }
+  .stack-card.s1 {
+    width: 46%; aspect-ratio: 4 / 5; left: 2%; top: 12%;
+    --r: -9deg; z-index: 1; animation-delay: 0.55s;
+  }
+  .stack-card.s2 {
+    width: 52%; aspect-ratio: 4 / 5; left: 26%; top: 2%;
+    --r: 2deg; z-index: 3; animation-delay: 0.7s;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.75), 0 0 60px rgba(255, 138, 0, 0.08);
+  }
+  .stack-card.s3 {
+    width: 46%; aspect-ratio: 4 / 5; right: 0%; top: 24%;
+    --r: 9deg; z-index: 2; animation-delay: 0.85s;
+  }
+  @keyframes stackIn {
+    from { opacity: 0; transform: translateY(60px) rotate(var(--r)) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) rotate(var(--r)) scale(1); }
+  }
+  .stack-card.settled { animation: none; opacity: 1; transform: rotate(var(--r)); }
+  .stack-card.settled.f1 { animation: drift1 7s ease-in-out infinite alternate; }
+  .stack-card.settled.f2 { animation: drift2 8s ease-in-out infinite alternate; }
+  .stack-card.settled.f3 { animation: drift3 9s ease-in-out infinite alternate; }
+  @keyframes drift1 { from { transform: rotate(var(--r)) translateY(0); } to { transform: rotate(var(--r)) translateY(-14px); } }
+  @keyframes drift2 { from { transform: rotate(var(--r)) translateY(-8px); } to { transform: rotate(var(--r)) translateY(10px); } }
+  @keyframes drift3 { from { transform: rotate(var(--r)) translateY(6px); } to { transform: rotate(var(--r)) translateY(-12px); } }
+  .stack-card:hover {
+    animation-play-state: paused;
+    transform: rotate(0deg) scale(1.05) !important;
+    z-index: 10; box-shadow: 0 50px 120px rgba(0, 0, 0, 0.8), 0 0 80px rgba(255, 138, 0, 0.15);
+  }
+  .stack-badge {
+    position: absolute; bottom: 8%; left: -1.2rem; z-index: 5;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'Unbounded', sans-serif; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    background: rgba(10, 10, 11, 0.8); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 138, 0, 0.35); color: var(--text);
+    padding: 0.7rem 1.2rem; border-radius: 999px;
+    opacity: 0; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s forwards;
+  }
+  .stack-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 138, 0, 0.5); }
+    50% { box-shadow: 0 0 0 7px rgba(255, 138, 0, 0); }
+  }
+
   /* hero entrance animation */
   .rise { opacity: 0; transform: translateY(34px); animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
   .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.18s; }
@@ -283,23 +356,30 @@
 <header id="top">
   <div class="hero-glow glow-1" aria-hidden="true"></div>
   <div class="hero-glow glow-2" aria-hidden="true"></div>
-  <p class="eyebrow rise d1">Event Poster Design Studio</p>
-  <h1 class="hero-title">
-    <span class="rise d2" style="display:block">Posters that</span>
-    <span class="outline rise d3" style="display:block">sell out</span>
-    <span class="amber rise d4" style="display:block">the show.</span>
-  </h1>
-  <p class="hero-sub rise d4">IBUS Creation crafts high-impact concert, comedy &amp; festival posters for artists and promoters worldwide. Bold typography, cinematic color and layouts engineered to stop the scroll.</p>
-  <div class="hero-actions rise d5">
-    <a class="btn btn-primary" href="#work">View the Work
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-    </a>
-    <a class="btn btn-ghost" href="#contact">Start a Project</a>
-  </div>
-  <div class="hero-stats rise d5">
-    <div class="stat"><div class="num">150<em>+</em></div><div class="lbl">Posters Delivered</div></div>
-    <div class="stat"><div class="num">60<em>+</em></div><div class="lbl">Artists &amp; Promoters</div></div>
-    <div class="stat"><div class="num">12<em>+</em></div><div class="lbl">Cities Worldwide</div></div>
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow rise d1">Event Poster Design Studio</p>
+      <h1 class="hero-title">
+        <span class="rise d2" style="display:block">Posters that</span>
+        <span class="outline rise d3" style="display:block">sell out</span>
+        <span class="amber rise d4" style="display:block">the show.</span>
+      </h1>
+      <p class="hero-sub rise d4">IBUS Creation crafts high-impact concert, comedy &amp; festival posters for artists and promoters worldwide. Bold typography, cinematic color and layouts engineered to stop the scroll.</p>
+      <div class="hero-actions rise d5">
+        <a class="btn btn-primary" href="#work">View the Work
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact">Start a Project</a>
+      </div>
+      <div class="hero-stats rise d5">
+        <div class="stat"><div class="num">150<em>+</em></div><div class="lbl">Posters Delivered</div></div>
+        <div class="stat"><div class="num">60<em>+</em></div><div class="lbl">Artists &amp; Promoters</div></div>
+        <div class="stat"><div class="num">12<em>+</em></div><div class="lbl">Cities Worldwide</div></div>
+      </div>
+    </div>
+    <div class="hero-stack" id="hero-stack" aria-hidden="true">
+      <span class="stack-badge"><span class="dot"></span>Latest Drops</span>
+    </div>
   </div>
 </header>
 
@@ -313,87 +393,10 @@
 <section id="work">
   <div class="section-head reveal">
     <p class="eyebrow">Selected Work</p>
-    <h2 class="section-title">Five nights.<br />Five <span class="amber">sold-out</span> designs.</h2>
+    <h2 class="section-title"><span id="poster-count">Five</span> nights.<br /><span id="poster-count-2">Five</span> <span class="amber">sold-out</span> designs.</h2>
   </div>
 
-  <div class="gallery">
-
-    <article class="work reveal">
-      <div class="work-media">
-        <span class="work-tag">Comedy · Mumbai</span>
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Max%20AMINI-6ogAq9Jqx0lVZ2thVGTlgsYV2GRLmJ.png" alt="Max Amini Live in Mumbai comedy show poster with bold amber typography and stage-light bokeh" loading="lazy" />
-      </div>
-      <div class="work-info">
-        <p class="idx">01</p>
-        <h3>Max Amini — Live in Mumbai</h3>
-        <p>A stadium-scale key art built around oversized split-tone typography and warm stage bokeh. The date block anchors the layout while the amber palette carries the energy of a full house.</p>
-        <div class="work-meta">
-          <span class="chip hot">Key Art</span><span class="chip">Typography</span><span class="chip">Comedy Tour</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="work reveal">
-      <div class="work-media">
-        <span class="work-tag">Music · Dubai</span>
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bismil-0tihasy4s1XxRr1uv0UKtwF1fRAmtx.png" alt="Bismil Ki Mehfil live in Dubai poster for Indie SoulFest at Coca-Cola Arena with teal and gold tones" loading="lazy" />
-      </div>
-      <div class="work-info">
-        <p class="idx">02</p>
-        <h3>Bismil Ki Mehfil — SoulFest Dubai</h3>
-        <p>Editorial-grade festival poster balancing sponsor lockups, monogram watermarking and a cinematic teal-gold grade — premium enough for arena billboards, clean enough for Instagram.</p>
-        <div class="work-meta">
-          <span class="chip hot">Festival</span><span class="chip">Brand Lockups</span><span class="chip">Arena Show</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="work reveal">
-      <div class="work-media">
-        <span class="work-tag">Pop · Abu Dhabi</span>
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/zara%20larsson-JB6NsCbrSp7d9oYHDPbOhQOitA2RLG.png" alt="Zara Larsson live in Abu Dhabi after-race concert poster with red and blue light streaks" loading="lazy" />
-      </div>
-      <div class="work-info">
-        <p class="idx">03</p>
-        <h3>Zara Larsson — Yasalam After-Race</h3>
-        <p>High-velocity red-versus-blue lighting with monumental cut-through type. Designed to read at billboard distance and pulse with race-weekend adrenaline.</p>
-        <div class="work-meta">
-          <span class="chip hot">International</span><span class="chip">Motion Blur</span><span class="chip">Headline Act</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="work reveal">
-      <div class="work-media">
-        <span class="work-tag">Hip-Hop · Mumbai</span>
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Mc%20stan-esDiZDBbZihyYdeYGbMovuNzL7YQWb.png" alt="MC Stan live in concert Mumbai poster with red bokeh and outlined typography" loading="lazy" />
-      </div>
-      <div class="work-info">
-        <p class="idx">04</p>
-        <h3>MC Stan — Mumbai Takeover</h3>
-        <p>Street-level attitude meets premium finish: outlined display type layered behind the artist, drenched in red bokeh for a raw hip-hop signature that owns the feed.</p>
-        <div class="work-meta">
-          <span class="chip hot">Hip-Hop</span><span class="chip">Outline Type</span><span class="chip">One Night Only</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="work reveal">
-      <div class="work-media">
-        <span class="work-tag">Live Music · Mumbai</span>
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/arijit-E0LvGrN8upqIilOCoLnPSMDAS8TEyQ.png" alt="Arijit Singh live in concert Mumbai poster with warm red gradient typography and stage lights" loading="lazy" />
-      </div>
-      <div class="work-info">
-        <p class="idx">05</p>
-        <h3>Arijit Singh — Live in Concert</h3>
-        <p>An emotional, cinematic composition where gradient-dipped type melts into stage light. Built to feel like the music: warm, intimate and larger than life.</p>
-        <div class="work-meta">
-          <span class="chip hot">Concert</span><span class="chip">Gradient Type</span><span class="chip">Cinematic</span>
-        </div>
-      </div>
-    </article>
-
-  </div>
+  <div class="gallery" id="gallery"></div>
 </section>
 
 <section class="services" id="services">
@@ -458,6 +461,126 @@
 </footer>
 
 <script>
+  /* ============================================================
+     ADD NEW POSTERS HERE — just add an object to this array.
+     Newest posters first: the top 3 also appear in the hero stack.
+     Fields:
+       image  : poster image URL
+       tag    : small badge on the poster (genre · city)
+       title  : project title
+       desc   : short description
+       chips  : ['Highlighted chip', 'chip 2', 'chip 3']
+                (first chip is styled in amber)
+       alt    : accessible image description
+     ============================================================ */
+  const POSTERS = [
+    {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Max%20AMINI-6ogAq9Jqx0lVZ2thVGTlgsYV2GRLmJ.png',
+      tag: 'Comedy · Mumbai',
+      title: 'Max Amini — Live in Mumbai',
+      desc: 'A stadium-scale key art built around oversized split-tone typography and warm stage bokeh. The date block anchors the layout while the amber palette carries the energy of a full house.',
+      chips: ['Key Art', 'Typography', 'Comedy Tour'],
+      alt: 'Max Amini Live in Mumbai comedy show poster with bold amber typography and stage-light bokeh'
+    },
+    {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bismil-0tihasy4s1XxRr1uv0UKtwF1fRAmtx.png',
+      tag: 'Music · Dubai',
+      title: 'Bismil Ki Mehfil — SoulFest Dubai',
+      desc: 'Editorial-grade festival poster balancing sponsor lockups, monogram watermarking and a cinematic teal-gold grade — premium enough for arena billboards, clean enough for Instagram.',
+      chips: ['Festival', 'Brand Lockups', 'Arena Show'],
+      alt: 'Bismil Ki Mehfil live in Dubai poster for Indie SoulFest at Coca-Cola Arena with teal and gold tones'
+    },
+    {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/zara%20larsson-JB6NsCbrSp7d9oYHDPbOhQOitA2RLG.png',
+      tag: 'Pop · Abu Dhabi',
+      title: 'Zara Larsson — Yasalam After-Race',
+      desc: 'High-velocity red-versus-blue lighting with monumental cut-through type. Designed to read at billboard distance and pulse with race-weekend adrenaline.',
+      chips: ['International', 'Motion Blur', 'Headline Act'],
+      alt: 'Zara Larsson live in Abu Dhabi after-race concert poster with red and blue light streaks'
+    },
+    {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Mc%20stan-esDiZDBbZihyYdeYGbMovuNzL7YQWb.png',
+      tag: 'Hip-Hop · Mumbai',
+      title: 'MC Stan — Mumbai Takeover',
+      desc: 'Street-level attitude meets premium finish: outlined display type layered behind the artist, drenched in red bokeh for a raw hip-hop signature that owns the feed.',
+      chips: ['Hip-Hop', 'Outline Type', 'One Night Only'],
+      alt: 'MC Stan live in concert Mumbai poster with red bokeh and outlined typography'
+    },
+    {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/arijit-E0LvGrN8upqIilOCoLnPSMDAS8TEyQ.png',
+      tag: 'Live Music · Mumbai',
+      title: 'Arijit Singh — Live in Concert',
+      desc: 'An emotional, cinematic composition where gradient-dipped type melts into stage light. Built to feel like the music: warm, intimate and larger than life.',
+      chips: ['Concert', 'Gradient Type', 'Cinematic'],
+      alt: 'Arijit Singh live in concert Mumbai poster with warm red gradient typography and stage lights'
+    }
+  ];
+
+  /* ---------- render gallery from POSTERS ---------- */
+  const gallery = document.getElementById('gallery');
+  POSTERS.forEach((p, i) => {
+    const article = document.createElement('article');
+    article.className = 'work reveal';
+
+    const media = document.createElement('div');
+    media.className = 'work-media';
+    const tag = document.createElement('span');
+    tag.className = 'work-tag';
+    tag.textContent = p.tag;
+    const img = document.createElement('img');
+    img.src = p.image;
+    img.alt = p.alt || p.title;
+    img.loading = 'lazy';
+    media.append(tag, img);
+
+    const info = document.createElement('div');
+    info.className = 'work-info';
+    const idx = document.createElement('p');
+    idx.className = 'idx';
+    idx.textContent = String(i + 1).padStart(2, '0');
+    const h3 = document.createElement('h3');
+    h3.textContent = p.title;
+    const desc = document.createElement('p');
+    desc.textContent = p.desc;
+    const meta = document.createElement('div');
+    meta.className = 'work-meta';
+    (p.chips || []).forEach((c, ci) => {
+      const chip = document.createElement('span');
+      chip.className = ci === 0 ? 'chip hot' : 'chip';
+      chip.textContent = c;
+      meta.appendChild(chip);
+    });
+    info.append(idx, h3, desc, meta);
+
+    article.append(media, info);
+    gallery.appendChild(article);
+  });
+
+  /* ---------- dynamic poster count in section title ---------- */
+  const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const countWord = WORDS[POSTERS.length - 1] || String(POSTERS.length);
+  document.getElementById('poster-count').textContent = countWord;
+  document.getElementById('poster-count-2').textContent = countWord;
+
+  /* ---------- hero poster stack (newest 3 posters) ---------- */
+  const stack = document.getElementById('hero-stack');
+  if (stack) {
+    POSTERS.slice(0, 3).forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = `stack-card s${i + 1}`;
+      const img = document.createElement('img');
+      img.src = p.image;
+      img.alt = '';
+      card.appendChild(img);
+      card.addEventListener('animationend', function settle() {
+        card.removeEventListener('animationend', settle);
+        card.classList.add('settled', `f${i + 1}`);
+      });
+      stack.appendChild(card);
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
