@@ -27,9 +27,11 @@
     line-height: 1.5;
     overflow-x: hidden;
   }
+  body.no-scroll { overflow: hidden; }
   h1, h2, h3, .display { font-family: 'Unbounded', sans-serif; }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
   ::selection { background: var(--accent); color: #000; }
 
   /* ---------- Nav ---------- */
@@ -216,13 +218,14 @@
   .marquee span::after { content: '✦'; color: var(--accent); }
   @keyframes scroll { to { transform: translateX(-50%); } }
 
-  /* ---------- Work ---------- */
+  /* ---------- Sections ---------- */
   section { padding: 7rem 5vw; }
   .section-head { max-width: 1400px; margin: 0 auto 4rem; }
   .section-head .eyebrow { margin-bottom: 1rem; }
   .section-title { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.08; text-wrap: balance; }
   .section-title .amber { color: var(--accent); }
 
+  /* ---------- Featured work (big layout, latest 3 only) ---------- */
   .gallery { max-width: 1400px; margin: 0 auto; display: grid; gap: 5rem; }
   .work {
     display: grid; gap: 2.2rem; align-items: center;
@@ -273,8 +276,109 @@
   .reveal { opacity: 0; transform: translateY(48px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .reveal.in { opacity: 1; transform: translateY(0); }
 
+  /* ---------- Archive (compact grid — scales to any number of posters) ---------- */
+  .archive { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .filter-bar {
+    max-width: 1400px; margin: 0 auto 2.6rem;
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .filter-btn {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.55rem 1.2rem; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+    transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+  }
+  .filter-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+  .archive-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; gap: 1.2rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 720px) { .archive-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1080px) { .archive-grid { grid-template-columns: repeat(4, 1fr); } }
+  .arch-card {
+    position: relative; border-radius: 14px; overflow: hidden;
+    aspect-ratio: 4 / 5; text-align: left;
+    border: 1px solid var(--line); background: var(--bg);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .arch-card:hover, .arch-card:focus-visible {
+    transform: translateY(-6px); border-color: rgba(255, 138, 0, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .arch-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .arch-card:hover img { transform: scale(1.06); }
+  .arch-overlay {
+    position: absolute; inset: 0; padding: 1.1rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent 55%);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .arch-card:hover .arch-overlay, .arch-card:focus-visible .arch-overlay { opacity: 1; }
+  .arch-overlay .cat {
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.35rem;
+  }
+  .arch-overlay .ttl {
+    font-family: 'Unbounded', sans-serif; font-size: 0.82rem; font-weight: 600;
+    line-height: 1.25; color: var(--text); text-wrap: balance;
+  }
+  .load-wrap { text-align: center; margin-top: 2.8rem; }
+  .load-more { border: 1px solid var(--line); color: var(--text); }
+  .load-more:hover { background: rgba(255, 255, 255, 0.06); transform: translateY(-3px); }
+  .load-more .cnt { color: var(--accent); }
+  .archive-empty {
+    grid-column: 1 / -1; text-align: center; padding: 4rem 1rem;
+    color: var(--muted); font-size: 0.9rem;
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    display: none; align-items: center; justify-content: center;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: rgba(5, 5, 6, 0.92);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    position: relative; width: 100%; max-width: 1020px; max-height: 90vh;
+    display: grid; gap: 0; grid-template-columns: 1fr;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; overflow: hidden auto;
+    animation: lbIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (min-width: 860px) {
+    .lb-inner { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); overflow: hidden; }
+  }
+  @keyframes lbIn { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .lb-media { background: #000; }
+  .lb-media img { width: 100%; height: 100%; object-fit: cover; max-height: 46vh; }
+  @media (min-width: 860px) { .lb-media img { max-height: 90vh; } }
+  .lb-info { padding: clamp(1.6rem, 3vw, 2.6rem); display: flex; flex-direction: column; justify-content: center; }
+  .lb-info .cat {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.9rem;
+  }
+  .lb-info h3 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; text-wrap: balance; }
+  .lb-info p { color: var(--muted); font-size: 0.92rem; text-wrap: pretty; }
+  .lb-info .work-meta { margin-top: 1.5rem; }
+  .lb-close {
+    position: absolute; top: 0.9rem; right: 0.9rem; z-index: 5;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(10, 10, 11, 0.7); backdrop-filter: blur(8px);
+    border: 1px solid var(--line); color: var(--text);
+    transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .lb-close:hover { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
+
   /* ---------- Services ---------- */
-  .services { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .services { border-bottom: 1px solid var(--line); }
   .service-grid {
     max-width: 1400px; margin: 0 auto;
     display: grid; gap: 1.2rem;
@@ -282,7 +386,7 @@
   }
   .service {
     padding: 2rem; border-radius: 18px;
-    border: 1px solid var(--line); background: var(--bg);
+    border: 1px solid var(--line); background: var(--surface);
     transition: transform 0.4s ease, border-color 0.4s ease;
   }
   .service:hover { transform: translateY(-6px); border-color: rgba(255, 138, 0, 0.45); }
@@ -346,7 +450,8 @@
 <nav>
   <a class="logo" href="#top">IBUS<span>.</span>CREATION</a>
   <div class="nav-links">
-    <a href="#work">Work</a>
+    <a href="#work">Latest</a>
+    <a href="#archive">Archive</a>
     <a href="#services">Services</a>
     <a href="#contact">Contact</a>
   </div>
@@ -390,14 +495,43 @@
   </div>
 </div>
 
+<!-- Featured: only the newest 3 posters get the big cinematic layout -->
 <section id="work">
   <div class="section-head reveal">
-    <p class="eyebrow">Selected Work</p>
-    <h2 class="section-title"><span id="poster-count">Five</span> nights.<br /><span id="poster-count-2">Five</span> <span class="amber">sold-out</span> designs.</h2>
+    <p class="eyebrow">Latest Drops</p>
+    <h2 class="section-title">Fresh from the studio.<br /><span class="amber">Still selling out.</span></h2>
   </div>
-
   <div class="gallery" id="gallery"></div>
 </section>
+
+<!-- Archive: compact grid that scales to 50, 100+ posters -->
+<section class="archive" id="archive">
+  <div class="section-head reveal">
+    <p class="eyebrow">The Full Archive</p>
+    <h2 class="section-title"><span id="archive-count">0</span> posters. <span class="amber">Zero misses.</span></h2>
+  </div>
+  <div class="filter-bar reveal" id="filter-bar" role="group" aria-label="Filter posters by category"></div>
+  <div class="archive-grid" id="archive-grid"></div>
+  <div class="load-wrap">
+    <button class="btn load-more" id="load-more" type="button">Load More <span class="cnt" id="load-count"></span></button>
+  </div>
+</section>
+
+<!-- Lightbox for archive posters -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Poster details">
+  <div class="lb-inner">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close poster details">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lb-media"><img id="lb-img" src="/placeholder.svg" alt="" /></div>
+    <div class="lb-info">
+      <p class="cat" id="lb-cat"></p>
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+      <div class="work-meta" id="lb-chips"></div>
+    </div>
+  </div>
+</div>
 
 <section class="services" id="services">
   <div class="section-head reveal">
@@ -462,20 +596,51 @@
 
 <script>
   /* ============================================================
-     ADD NEW POSTERS HERE — just add an object to this array.
-     Newest posters first: the top 3 also appear in the hero stack.
+     ADD NEW POSTERS HERE — just add an object to the TOP of this
+     array. Everything else updates automatically:
+
+       • The 3 newest posters appear in the hero stack AND get the
+         big "Latest Drops" featured layout.
+       • ALL posters appear in the Archive grid (compact cards),
+         shown in batches with a "Load More" button — so 50 or
+         500 posters never bloat the page.
+       • Category filters are generated automatically from the
+         `category` field.
+       • The archive counter in the headline updates automatically.
+
      Fields:
-       image  : poster image URL
-       tag    : small badge on the poster (genre · city)
-       title  : project title
-       desc   : short description
-       chips  : ['Highlighted chip', 'chip 2', 'chip 3']
-                (first chip is styled in amber)
-       alt    : accessible image description
+       image    : poster image URL
+       category : filter group, e.g. 'Concerts', 'Hip-Hop',
+                  'Comedy', 'Festivals' (new categories create
+                  new filter buttons automatically)
+       tag      : small badge text (genre · city)
+       title    : project title
+       desc     : short description (shown in lightbox / featured)
+       chips    : ['Highlighted chip', 'chip 2', 'chip 3']
+       alt      : accessible image description
      ============================================================ */
   const POSTERS = [
     {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Shreya-mm97GMWCeIS8HUx0yyeKBNvr07Zl3c.png',
+      category: 'Concerts',
+      tag: 'Live Music · London',
+      title: 'Shreya Ghoshal — Live in London',
+      desc: 'A regal London-night composition: Big Ben and the London Eye framing the artist in crimson, with gilded serif typography that turns three nights at Finsbury Park into a royal invitation.',
+      chips: ['International', 'Gold Serif', 'Three Nights'],
+      alt: 'Shreya Ghoshal live in London concert poster with Big Ben, London Eye and gold serif typography'
+    },
+    {
+      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Eminem-HN44NKdKWGTZ8CMv6CYAnw4ildIP6N.png',
+      category: 'Hip-Hop',
+      tag: 'Hip-Hop · Paris',
+      title: 'Eminem — New Year\'s Eve in Paris',
+      desc: 'Monumental chrome type with the signature reversed E, set against Eiffel Tower fireworks. A cinematic red-blue split grade built for the biggest night of the year.',
+      chips: ['NYE Special', 'Chrome Type', 'Stadium Scale'],
+      alt: 'Eminem live in Paris New Year\'s Eve poster with Eiffel Tower fireworks and monumental chrome typography'
+    },
+    {
       image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Max%20AMINI-6ogAq9Jqx0lVZ2thVGTlgsYV2GRLmJ.png',
+      category: 'Comedy',
       tag: 'Comedy · Mumbai',
       title: 'Max Amini — Live in Mumbai',
       desc: 'A stadium-scale key art built around oversized split-tone typography and warm stage bokeh. The date block anchors the layout while the amber palette carries the energy of a full house.',
@@ -484,6 +649,7 @@
     },
     {
       image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bismil-0tihasy4s1XxRr1uv0UKtwF1fRAmtx.png',
+      category: 'Festivals',
       tag: 'Music · Dubai',
       title: 'Bismil Ki Mehfil — SoulFest Dubai',
       desc: 'Editorial-grade festival poster balancing sponsor lockups, monogram watermarking and a cinematic teal-gold grade — premium enough for arena billboards, clean enough for Instagram.',
@@ -492,6 +658,7 @@
     },
     {
       image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/zara%20larsson-JB6NsCbrSp7d9oYHDPbOhQOitA2RLG.png',
+      category: 'Concerts',
       tag: 'Pop · Abu Dhabi',
       title: 'Zara Larsson — Yasalam After-Race',
       desc: 'High-velocity red-versus-blue lighting with monumental cut-through type. Designed to read at billboard distance and pulse with race-weekend adrenaline.',
@@ -500,6 +667,7 @@
     },
     {
       image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Mc%20stan-esDiZDBbZihyYdeYGbMovuNzL7YQWb.png',
+      category: 'Hip-Hop',
       tag: 'Hip-Hop · Mumbai',
       title: 'MC Stan — Mumbai Takeover',
       desc: 'Street-level attitude meets premium finish: outlined display type layered behind the artist, drenched in red bokeh for a raw hip-hop signature that owns the feed.',
@@ -508,6 +676,7 @@
     },
     {
       image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/arijit-E0LvGrN8upqIilOCoLnPSMDAS8TEyQ.png',
+      category: 'Concerts',
       tag: 'Live Music · Mumbai',
       title: 'Arijit Singh — Live in Concert',
       desc: 'An emotional, cinematic composition where gradient-dipped type melts into stage light. Built to feel like the music: warm, intimate and larger than life.',
@@ -516,9 +685,22 @@
     }
   ];
 
-  /* ---------- render gallery from POSTERS ---------- */
+  const FEATURED_COUNT = 3;   /* newest N posters get the big layout */
+  const BATCH_SIZE = 8;       /* archive posters revealed per "Load More" */
+
+  /* ---------- scroll reveal (shared) ---------- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  /* ---------- featured gallery (newest 3, big layout) ---------- */
   const gallery = document.getElementById('gallery');
-  POSTERS.forEach((p, i) => {
+  POSTERS.slice(0, FEATURED_COUNT).forEach((p, i) => {
     const article = document.createElement('article');
     article.className = 'work reveal';
 
@@ -554,13 +736,139 @@
 
     article.append(media, info);
     gallery.appendChild(article);
+    observer.observe(article);
   });
 
-  /* ---------- dynamic poster count in section title ---------- */
-  const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
-  const countWord = WORDS[POSTERS.length - 1] || String(POSTERS.length);
-  document.getElementById('poster-count').textContent = countWord;
-  document.getElementById('poster-count-2').textContent = countWord;
+  /* ---------- archive count in headline ---------- */
+  document.getElementById('archive-count').textContent = POSTERS.length;
+
+  /* ---------- archive filters (auto-generated from categories) ---------- */
+  const filterBar = document.getElementById('filter-bar');
+  const categories = ['All', ...new Set(POSTERS.map((p) => p.category))];
+  let activeFilter = 'All';
+  categories.forEach((cat) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn' + (cat === 'All' ? ' active' : '');
+    btn.textContent = cat;
+    btn.setAttribute('aria-pressed', cat === 'All' ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      activeFilter = cat;
+      filterBar.querySelectorAll('.filter-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      shown = 0;
+      archiveGrid.innerHTML = '';
+      renderBatch();
+    });
+    filterBar.appendChild(btn);
+  });
+
+  /* ---------- archive grid with Load More pagination ---------- */
+  const archiveGrid = document.getElementById('archive-grid');
+  const loadMoreBtn = document.getElementById('load-more');
+  const loadCount = document.getElementById('load-count');
+  let shown = 0;
+
+  function filteredPosters() {
+    return activeFilter === 'All' ? POSTERS : POSTERS.filter((p) => p.category === activeFilter);
+  }
+
+  function makeArchiveCard(p) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'arch-card reveal';
+    card.setAttribute('aria-label', 'View details: ' + p.title);
+
+    const img = document.createElement('img');
+    img.src = p.image;
+    img.alt = p.alt || p.title;
+    img.loading = 'lazy';
+
+    const overlay = document.createElement('span');
+    overlay.className = 'arch-overlay';
+    const cat = document.createElement('span');
+    cat.className = 'cat';
+    cat.textContent = p.tag;
+    const ttl = document.createElement('span');
+    ttl.className = 'ttl';
+    ttl.textContent = p.title;
+    overlay.append(cat, ttl);
+
+    card.append(img, overlay);
+    card.addEventListener('click', () => openLightbox(p));
+    return card;
+  }
+
+  function renderBatch() {
+    const list = filteredPosters();
+    const next = list.slice(shown, shown + BATCH_SIZE);
+    next.forEach((p) => {
+      const card = makeArchiveCard(p);
+      archiveGrid.appendChild(card);
+      observer.observe(card);
+    });
+    shown += next.length;
+
+    if (list.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'archive-empty';
+      empty.textContent = 'No posters in this category yet — new drops coming soon.';
+      archiveGrid.appendChild(empty);
+    }
+
+    const remaining = list.length - shown;
+    if (remaining > 0) {
+      loadMoreBtn.style.display = '';
+      loadCount.textContent = '(' + remaining + ' more)';
+    } else {
+      loadMoreBtn.style.display = 'none';
+    }
+  }
+  loadMoreBtn.addEventListener('click', renderBatch);
+  renderBatch();
+
+  /* ---------- lightbox ---------- */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCat = document.getElementById('lb-cat');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbChips = document.getElementById('lb-chips');
+  const lbClose = document.getElementById('lb-close');
+  let lastFocused = null;
+
+  function openLightbox(p) {
+    lastFocused = document.activeElement;
+    lbImg.src = p.image;
+    lbImg.alt = p.alt || p.title;
+    lbCat.textContent = p.tag;
+    lbTitle.textContent = p.title;
+    lbDesc.textContent = p.desc;
+    lbChips.innerHTML = '';
+    (p.chips || []).forEach((c, ci) => {
+      const chip = document.createElement('span');
+      chip.className = ci === 0 ? 'chip hot' : 'chip';
+      chip.textContent = c;
+      lbChips.appendChild(chip);
+    });
+    lightbox.classList.add('open');
+    document.body.classList.add('no-scroll');
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    if (lastFocused) lastFocused.focus();
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
 
   /* ---------- hero poster stack (newest 3 posters) ---------- */
   const stack = document.getElementById('hero-stack');
@@ -580,16 +888,8 @@
     });
   }
 
-  /* ---------- scroll reveal ---------- */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  /* ---------- observe static reveal elements ---------- */
+  document.querySelectorAll('.reveal:not(.in)').forEach((el) => observer.observe(el));
 </script>
 
 </body>
