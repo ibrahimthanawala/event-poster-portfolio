@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IBUS Creation — Event Poster Design Studio</title>
+<meta name="description" content="IBUS Creation — Premium event poster design studio. Concert, comedy & festival posters that sell out shows." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #131315;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #f4f2ee;
+    --muted: #8b8a86;
+    --accent: #ff8a00;
+    --accent-soft: rgba(255, 138, 0, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .display { font-family: 'Unbounded', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--accent); color: #000; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(10, 10, 11, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900; font-size: 1rem; letter-spacing: 0.08em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    transition: color 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.65rem 1.3rem; border-radius: 999px;
+    background: var(--accent); color: #000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 138, 0, 0.35); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  header {
+    position: relative;
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5vw 4rem;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; pointer-events: none; border-radius: 50%;
+    filter: blur(120px); opacity: 0.55;
+    animation: float 12s ease-in-out infinite alternate;
+  }
+  .glow-1 { width: 520px; height: 520px; background: rgba(255, 138, 0, 0.22); top: -160px; right: -120px; }
+  .glow-2 { width: 420px; height: 420px; background: rgba(70, 110, 255, 0.16); bottom: -140px; left: -100px; animation-delay: -6s; }
+  @keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-40px, 50px) scale(1.15); }
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.6rem;
+  }
+  .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--accent); }
+  .hero-title {
+    font-size: clamp(2.6rem, 8.5vw, 7rem);
+    font-weight: 900; line-height: 1.02; letter-spacing: -0.01em;
+    text-wrap: balance; max-width: 14ch;
+  }
+  .hero-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text);
+  }
+  .hero-title .amber { color: var(--accent); }
+  .hero-sub {
+    margin-top: 1.8rem; max-width: 46ch;
+    color: var(--muted); font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    text-wrap: pretty;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.6rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.95rem 1.8rem; border-radius: 999px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255, 138, 0, 0.4); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.06); transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 3rem;
+    margin-top: 4.2rem; padding-top: 2.2rem; border-top: 1px solid var(--line);
+  }
+  .stat .num { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; font-weight: 800; }
+  .stat .num em { color: var(--accent); font-style: normal; }
+  .stat .lbl { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* hero entrance animation */
+  .rise { opacity: 0; transform: translateY(34px); animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.18s; }
+  .d3 { animation-delay: 0.32s; } .d4 { animation-delay: 0.46s; } .d5 { animation-delay: 0.6s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 1.15rem 0; overflow: hidden; white-space: nowrap;
+    background: var(--surface);
+  }
+  .marquee-track { display: inline-flex; animation: scroll 26s linear infinite; }
+  .marquee span {
+    font-family: 'Unbounded', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+    padding: 0 2.4rem; display: inline-flex; align-items: center; gap: 2.4rem;
+  }
+  .marquee span::after { content: '✦'; color: var(--accent); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- Work ---------- */
+  section { padding: 7rem 5vw; }
+  .section-head { max-width: 1400px; margin: 0 auto 4rem; }
+  .section-head .eyebrow { margin-bottom: 1rem; }
+  .section-title { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.08; text-wrap: balance; }
+  .section-title .amber { color: var(--accent); }
+
+  .gallery { max-width: 1400px; margin: 0 auto; display: grid; gap: 5rem; }
+  .work {
+    display: grid; gap: 2.2rem; align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .work { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; }
+    .work:nth-child(even) .work-media { order: 2; }
+  }
+  .work-media {
+    position: relative; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+  .work-media img {
+    width: 100%; height: auto;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .work-media:hover img { transform: scale(1.045); }
+  .work-media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.35), transparent 42%);
+    opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+  }
+  .work-media:hover::after { opacity: 1; }
+  .work-tag {
+    position: absolute; top: 1rem; left: 1rem; z-index: 2;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    background: rgba(10, 10, 11, 0.75); backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    padding: 0.45rem 0.9rem; border-radius: 999px; color: var(--text);
+  }
+  .work-info .idx {
+    font-family: 'Unbounded', sans-serif; font-weight: 800;
+    font-size: 0.85rem; color: var(--accent); letter-spacing: 0.2em;
+  }
+  .work-info h3 { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 800; margin: 0.8rem 0 1rem; line-height: 1.12; text-wrap: balance; }
+  .work-info p { color: var(--muted); max-width: 48ch; text-wrap: pretty; }
+  .work-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .chip {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .chip.hot { border-color: rgba(255, 138, 0, 0.4); color: var(--accent); background: var(--accent-soft); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(48px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .service-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; gap: 1.2rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .service {
+    padding: 2rem; border-radius: 18px;
+    border: 1px solid var(--line); background: var(--bg);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+  }
+  .service:hover { transform: translateY(-6px); border-color: rgba(255, 138, 0, 0.45); }
+  .service .ico {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); margin-bottom: 1.2rem;
+  }
+  .service h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .service p { font-size: 0.88rem; color: var(--muted); text-wrap: pretty; }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; position: relative; overflow: hidden; }
+  .contact .big {
+    font-size: clamp(2.4rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.04;
+    text-wrap: balance; max-width: 16ch; margin: 0 auto;
+  }
+  .contact .big .amber { color: var(--accent); }
+  .contact-sub { color: var(--muted); margin: 1.6rem auto 3rem; max-width: 44ch; text-wrap: pretty; }
+  .contact-cards {
+    display: grid; gap: 1.2rem; max-width: 960px; margin: 0 auto;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .contact-card {
+    display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+    padding: 2.2rem 1.6rem; border-radius: 18px;
+    border: 1px solid var(--line); background: var(--surface);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .contact-card:hover {
+    transform: translateY(-6px); border-color: rgba(255, 138, 0, 0.5);
+    box-shadow: 0 20px 50px rgba(255, 138, 0, 0.12);
+  }
+  .contact-card .ico {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .contact-card .lbl { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .contact-card .val { font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 0.95rem; word-break: break-all; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 5vw;
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  footer .socials { display: flex; gap: 1.4rem; }
+  footer .socials a { transition: color 0.3s ease; letter-spacing: 0.08em; }
+  footer .socials a:hover { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">IBUS<span>.</span>CREATION</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="mailto:ibuscreation@gmail.com">Hire Us</a>
+</nav>
+
+<header id="top">
+  <div class="hero-glow glow-1" aria-hidden="true"></div>
+  <div class="hero-glow glow-2" aria-hidden="true"></div>
+  <p class="eyebrow rise d1">Event Poster Design Studio</p>
+  <h1 class="hero-title">
+    <span class="rise d2" style="display:block">Posters that</span>
+    <span class="outline rise d3" style="display:block">sell out</span>
+    <span class="amber rise d4" style="display:block">the show.</span>
+  </h1>
+  <p class="hero-sub rise d4">IBUS Creation crafts high-impact concert, comedy &amp; festival posters for artists and promoters worldwide. Bold typography, cinematic color and layouts engineered to stop the scroll.</p>
+  <div class="hero-actions rise d5">
+    <a class="btn btn-primary" href="#work">View the Work
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+    </a>
+    <a class="btn btn-ghost" href="#contact">Start a Project</a>
+  </div>
+  <div class="hero-stats rise d5">
+    <div class="stat"><div class="num">150<em>+</em></div><div class="lbl">Posters Delivered</div></div>
+    <div class="stat"><div class="num">60<em>+</em></div><div class="lbl">Artists &amp; Promoters</div></div>
+    <div class="stat"><div class="num">12<em>+</em></div><div class="lbl">Cities Worldwide</div></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Concert Posters</span><span>Comedy Shows</span><span>Music Festivals</span><span>Rap Battles</span><span>Live Events</span><span>Key Art</span>
+    <span>Concert Posters</span><span>Comedy Shows</span><span>Music Festivals</span><span>Rap Battles</span><span>Live Events</span><span>Key Art</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="section-head reveal">
+    <p class="eyebrow">Selected Work</p>
+    <h2 class="section-title">Five nights.<br />Five <span class="amber">sold-out</span> designs.</h2>
+  </div>
+
+  <div class="gallery">
+
+    <article class="work reveal">
+      <div class="work-media">
+        <span class="work-tag">Comedy · Mumbai</span>
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Max%20AMINI-6ogAq9Jqx0lVZ2thVGTlgsYV2GRLmJ.png" alt="Max Amini Live in Mumbai comedy show poster with bold amber typography and stage-light bokeh" loading="lazy" />
+      </div>
+      <div class="work-info">
+        <p class="idx">01</p>
+        <h3>Max Amini — Live in Mumbai</h3>
+        <p>A stadium-scale key art built around oversized split-tone typography and warm stage bokeh. The date block anchors the layout while the amber palette carries the energy of a full house.</p>
+        <div class="work-meta">
+          <span class="chip hot">Key Art</span><span class="chip">Typography</span><span class="chip">Comedy Tour</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-media">
+        <span class="work-tag">Music · Dubai</span>
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bismil-0tihasy4s1XxRr1uv0UKtwF1fRAmtx.png" alt="Bismil Ki Mehfil live in Dubai poster for Indie SoulFest at Coca-Cola Arena with teal and gold tones" loading="lazy" />
+      </div>
+      <div class="work-info">
+        <p class="idx">02</p>
+        <h3>Bismil Ki Mehfil — SoulFest Dubai</h3>
+        <p>Editorial-grade festival poster balancing sponsor lockups, monogram watermarking and a cinematic teal-gold grade — premium enough for arena billboards, clean enough for Instagram.</p>
+        <div class="work-meta">
+          <span class="chip hot">Festival</span><span class="chip">Brand Lockups</span><span class="chip">Arena Show</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-media">
+        <span class="work-tag">Pop · Abu Dhabi</span>
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/zara%20larsson-JB6NsCbrSp7d9oYHDPbOhQOitA2RLG.png" alt="Zara Larsson live in Abu Dhabi after-race concert poster with red and blue light streaks" loading="lazy" />
+      </div>
+      <div class="work-info">
+        <p class="idx">03</p>
+        <h3>Zara Larsson — Yasalam After-Race</h3>
+        <p>High-velocity red-versus-blue lighting with monumental cut-through type. Designed to read at billboard distance and pulse with race-weekend adrenaline.</p>
+        <div class="work-meta">
+          <span class="chip hot">International</span><span class="chip">Motion Blur</span><span class="chip">Headline Act</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-media">
+        <span class="work-tag">Hip-Hop · Mumbai</span>
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Mc%20stan-esDiZDBbZihyYdeYGbMovuNzL7YQWb.png" alt="MC Stan live in concert Mumbai poster with red bokeh and outlined typography" loading="lazy" />
+      </div>
+      <div class="work-info">
+        <p class="idx">04</p>
+        <h3>MC Stan — Mumbai Takeover</h3>
+        <p>Street-level attitude meets premium finish: outlined display type layered behind the artist, drenched in red bokeh for a raw hip-hop signature that owns the feed.</p>
+        <div class="work-meta">
+          <span class="chip hot">Hip-Hop</span><span class="chip">Outline Type</span><span class="chip">One Night Only</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-media">
+        <span class="work-tag">Live Music · Mumbai</span>
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/arijit-E0LvGrN8upqIilOCoLnPSMDAS8TEyQ.png" alt="Arijit Singh live in concert Mumbai poster with warm red gradient typography and stage lights" loading="lazy" />
+      </div>
+      <div class="work-info">
+        <p class="idx">05</p>
+        <h3>Arijit Singh — Live in Concert</h3>
+        <p>An emotional, cinematic composition where gradient-dipped type melts into stage light. Built to feel like the music: warm, intimate and larger than life.</p>
+        <div class="work-meta">
+          <span class="chip hot">Concert</span><span class="chip">Gradient Type</span><span class="chip">Cinematic</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-head reveal">
+    <p class="eyebrow">What We Do</p>
+    <h2 class="section-title">Design that <span class="amber">performs</span>.</h2>
+  </div>
+  <div class="service-grid reveal">
+    <div class="service">
+      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Event Key Art</h3>
+      <p>Flagship poster designs for concerts, comedy tours and festivals — built for print and screen.</p>
+    </div>
+    <div class="service">
+      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div>
+      <h3>Typography Systems</h3>
+      <p>Custom display lettering and type treatments that give every show its own visual voice.</p>
+    </div>
+    <div class="service">
+      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+      <h3>Social Campaign Kits</h3>
+      <p>Announcement, countdown and ticket-launch adaptations sized for every platform.</p>
+    </div>
+    <div class="service">
+      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+      <h3>Billboard &amp; OOH</h3>
+      <p>Large-format adaptations that stay razor sharp from a phone screen to a highway hoarding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <p class="eyebrow" style="justify-content:center">Let&apos;s Work Together</p>
+  <h2 class="big">Got a show? Let&apos;s make it <span class="amber">impossible to ignore.</span></h2>
+  <p class="contact-sub">Tell us about your event and we&apos;ll craft a poster your audience can&apos;t scroll past. Available for projects worldwide.</p>
+  <div class="contact-cards">
+    <a class="contact-card" href="tel:+919867771704">
+      <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="lbl">Call / WhatsApp</span>
+      <span class="val">+91 98677 71704</span>
+    </a>
+    <a class="contact-card" href="mailto:ibuscreation@gmail.com">
+      <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+      <span class="lbl">Email</span>
+      <span class="val">ibuscreation@gmail.com</span>
+    </a>
+    <a class="contact-card" href="https://instagram.com/ibuscreation" target="_blank" rel="noopener noreferrer">
+      <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></span>
+      <span class="lbl">Instagram</span>
+      <span class="val">@ibuscreation</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 IBUS Creation. All rights reserved.</span>
+  <div class="socials">
+    <a href="https://instagram.com/ibuscreation" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="mailto:ibuscreation@gmail.com">Email</a>
+    <a href="tel:+919867771704">Phone</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
